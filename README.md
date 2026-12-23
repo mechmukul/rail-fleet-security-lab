@@ -13,11 +13,11 @@ It is made for mixed groups. Engineers, operations staff and managers can use th
 | Interactive course: 11 journey stops, 5 lessons behind the train, 2 comics, 9 lab steps | Working |
 | Certificate lifetime model with sliders | Working, with tests |
 | Lab replay of three offline scenarios | Working on **hand-made sample events**, not yet on recordings |
-| Private certificate authority (step-ca) in Docker | Configuration written, not yet recorded |
+| Certificate lab: a private authority (step-ca) in Docker and one simulated train | Working. [Follow the guide](LAB.md) or see [the recorded results](recordings/) |
 
 ## Planned
 
-1. Train containers that enrol, renew by themselves and lose their connection, with real recordings to replace the samples.
+1. Train containers that renew by themselves and lose their connection, and real recordings in the course in place of the samples.
 2. Signed updates: check before install, staged rollout and rollback.
 3. A software bill of materials (SBOM) for each build, with findings ranked by CISA KEV and EPSS.
 4. A threat model, IEC 62443 zones and conduits, and a patch governance procedure.

@@ -3,6 +3,8 @@ name: rail-fleet-security-lab
 services:
   ca:
     image: smallstep/step-ca:0.31.0
+    # On Linux, run "export LAB_UID=$(id -u)" first so the CA can use your files.
+    user: "${LAB_UID:-1000}"
     environment:
       DOCKER_STEPCA_INIT_NAME: "Rail Lab CA"
       DOCKER_STEPCA_INIT_DNS_NAMES: "ca,localhost"
@@ -14,7 +16,7 @@ services:
       - ./ca/secrets/password.txt:/run/secrets/ca_password:ro
     ports:
       # Reachable from this computer only.
-      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:${CA_PORT:-9000}:9000"
     networks: [fleet]
 
 networks:

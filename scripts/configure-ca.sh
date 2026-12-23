@@ -3,6 +3,7 @@
 # Usage: scripts/configure-ca.sh strict|lenient
 #   strict:  an expired certificate cannot renew
 #   lenient: an expired certificate can renew, with no time limit
+# CERT_LIFETIME changes the certificate length, for example CERT_LIFETIME=30s.
 set -euo pipefail
 
 case "${1:-}" in
@@ -12,15 +13,16 @@ case "${1:-}" in
 esac
 
 cd "$(dirname "$0")/.."
+life=${CERT_LIFETIME:-5m}
 config=ca/data/config/ca.json
 [ -f "$config" ] || { echo "No CA yet. Run: docker compose up -d ca" >&2; exit 1; }
 
 # 5 minutes is step-ca's default minimum, so a full lifetime fits in one recording.
-new=$(jq --argjson late "$late" '
+new=$(jq --argjson late "$late" --arg life "$life" '
   .logger.format = "json"
   | .authority.claims = {
-      minTLSCertDuration: "5m",
-      defaultTLSCertDuration: "5m",
+      minTLSCertDuration: $life,
+      defaultTLSCertDuration: $life,
       maxTLSCertDuration: "24h",
       allowRenewalAfterExpiry: $late
     }' "$config")
@@ -31,7 +33,7 @@ docker compose up -d --force-recreate ca
 
 for _ in $(seq 1 20); do
   if docker compose exec -T ca step ca health >/dev/null 2>&1; then
-    echo "CA ready: 5 minute certificates, $1 renewal."
+    echo "CA ready: $life certificates, $1 renewal."
     exit 0
   fi
   sleep 1
