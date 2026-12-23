@@ -1,0 +1,17 @@
+# Secrets and private keys: never commit
+ca/data/
+ca/secrets.txt
+*.key
+cosign.key
+*.pem
+!**/root_ca.crt
+# Python
+__pycache__/
+.venv/
+*.pyc
+# OS
+.DS_Store
+# Lab secrets and the local step client's state
+ca/secrets/
+.step/
+work/

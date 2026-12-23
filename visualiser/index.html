@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <script>
+      // Set the colours before the first paint, so the page does not flash.
+      let theme = null;
+      try { theme = localStorage.getItem('rail-lab.theme'); } catch { /* blocked */ }
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <meta name="description" content="An interactive course on railway cyber security. Follow a journey from Birmingham New Street, then find out why one honest train gets locked out." />
+    <title>Rail Fleet Security Lab</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

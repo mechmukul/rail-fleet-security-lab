@@ -1,0 +1,21 @@
+name: rail-fleet-security-lab
+
+services:
+  ca:
+    image: smallstep/step-ca:0.31.0
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "Rail Lab CA"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "ca,localhost"
+      DOCKER_STEPCA_INIT_PROVISIONER_NAME: "depot"
+      # Create this file first. It is git-ignored.
+      DOCKER_STEPCA_INIT_PASSWORD_FILE: /run/secrets/ca_password
+    volumes:
+      - ./ca/data:/home/step
+      - ./ca/secrets/password.txt:/run/secrets/ca_password:ro
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:9000:9000"
+    networks: [fleet]
+
+networks:
+  fleet: {}

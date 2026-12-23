@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Third-party art no longer used by the app
+unused-art/
