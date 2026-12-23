@@ -6,6 +6,7 @@ import { Timeline } from '../src/timeline';
 import { RECORDINGS as recs } from '../src/recordings';
 import { CONCEPTS, momentTimes, TEACH } from '../src/lessons/teach';
 import { STOPS } from '../src/journey/stops';
+import { equipment, LOCKED, STRANDED } from '../src/journey/stops-behind';
 import { PRODUCTS } from '../src/journey/products';
 import { getsBackIn, SHARES } from '../src/journey/stops-people';
 import { STEPS } from '../src/lessons/offline';
@@ -145,7 +146,7 @@ describe('lifetime rule', () => {
 
 describe('teaching layer', () => {
   it('every stop can be played, and every "what if" asks for a decision', () => {
-    expect(STOPS).toHaveLength(11);
+    expect(STOPS).toHaveLength(16);
     for (const st of STOPS) {
       for (const m of st.modes) {
         expect(m.text.length).toBeGreaterThan(20);
@@ -156,6 +157,12 @@ describe('teaching layer', () => {
       }
       for (const p of st.products ?? []) expect(PRODUCTS[p]).toBeDefined();
     }
+  });
+  it('the lockout numbers match the regulator’s report', () => {
+    expect([STRANDED, LOCKED]).toEqual([29, 22]);
+  });
+  it('the equipment lesson covers every product once', () => {
+    expect(equipment.modes.map((m) => m.id).sort()).toEqual(Object.keys(PRODUCTS).sort());
   });
   it('the paper’s shares fill exactly one hundred dots', () => {
     expect(SHARES.reduce((n, x) => n + x.percent, 0)).toBeCloseTo(100);

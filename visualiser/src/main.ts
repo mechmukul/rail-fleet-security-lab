@@ -8,7 +8,7 @@ import { ComicView } from './comic/view';
 import { InfoCard } from './panels/card';
 import { LearnPanel } from './panels/learn';
 import { LifetimePanel } from './panels/lifetime';
-import { STOPS } from './journey/stops';
+import { JOURNEY, STOPS } from './journey/stops';
 import type { Where } from './nav/course';
 import { credit, Sidebar } from './nav/sidebar';
 import { themeButton } from './nav/theme';
@@ -120,7 +120,7 @@ function show(which: Where, i: number, updateHash = true, page = 0): void {
     evidence.hidden = true;
     document.title = `${which === 'journey' ? STOPS[i]!.title : COMICS[i]!.name} · Rail Fleet Security Lab`;
   }
-  setText(subtitle, which === 'journey' ? 'A journey from Birmingham New Street' : which === 'comic' ? 'Two short stories' : TITLE);
+  setText(subtitle, which === 'journey' ? (i < JOURNEY.length ? 'A journey from Birmingham New Street' : 'Behind the train') : which === 'comic' ? 'Two short stories' : TITLE);
   sidebar.show(which, i);
   if (updateHash) history.replaceState(null, '', `#/${which}/${i + 1}${page ? `/${page + 1}` : ''}`);
 }

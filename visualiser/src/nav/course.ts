@@ -11,6 +11,7 @@ export const COURSE: Folder[] = [
   { name: 'The Train', colour: '#7a68cf', lessons: run('journey', 3, 'Proving Identity', 'The Certificate', 'The Doors', 'On Board') },
   { name: 'Control Room', colour: '#3fa556', lessons: run('journey', 7, 'Into the Tunnel', 'The SOC') },
   { name: 'The Human Side', colour: '#2f86d0', lessons: run('journey', 9, 'The Research', 'Practising Safely') },
+  { name: 'Behind the Train', colour: '#8a6d4f', lessons: run('journey', 11, 'Why Now', 'Old and New', 'The Equipment', 'The Safety Wall', 'A Real Lockout') },
   { name: 'The Comics', colour: '#c9568f', lessons: run('comic', 0, 'One Click', 'Ghost Tracks') },
   { name: 'Lab: The Fleet', colour: '#2b9c8c', lessons: run('offline', 0, 'Three Identities', 'Renewal') },
   { name: 'Lab: The Problem', colour: '#d6483f', lessons: run('offline', 2, 'Losing Signal', 'Locked Out') },

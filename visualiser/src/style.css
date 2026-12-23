@@ -282,3 +282,13 @@ button.primary { box-shadow: var(--pop); }
 .start[data-page="0"] .m-car { animation: m-run 16s linear infinite backwards; } .start[data-page="0"] .m-pop { animation: m-pop 16s ease-out infinite backwards; }
 .start[data-page="1"] .arriving { animation: s-in 2.4s var(--ease) backwards; } .start[data-page="1"] .waves { animation: s-blink 1.6s infinite; } .start[data-page="1"] .talk { animation: s-flow 1.6s linear infinite; }
 .start-art.station { overflow: visible; }
+
+/* Behind the train */
+.j-sources a { color: var(--wire); text-underline-offset: 3px; } .b-done { fill: none; stroke: var(--good); stroke-width: 5; stroke-linecap: round; }
+.b-life { fill: var(--wire); } .b-on { text-anchor: middle; font-size: 15px; font-weight: 600; fill: var(--on-tone); } .b-part { fill: var(--life); stroke: var(--rail); }
+.b-unit rect { fill: var(--raise); stroke: var(--rail); stroke-width: 2; } .b-unit.on > rect:first-child { stroke: var(--good); stroke-width: 3.5; } .b-unit .b-chip { fill: var(--good-wash); stroke: var(--good); }
+.b-gate rect { fill: var(--good-wash); stroke: var(--good); stroke-width: 2; } .b-gate text { fill: var(--ink); }
+.b-dot circle { fill: var(--figure); stroke: var(--card); stroke-width: 2; } .b-dot .halo { stroke: none; } .b-dot.on circle { fill: var(--coral); }
+.b-zone { fill: var(--raise); stroke: var(--wire); stroke-width: 2; } .b-zone.safe { stroke: var(--good); } .b-wall { fill: var(--slab); } .b-cross { fill: none; stroke: var(--amber); stroke-width: 34; opacity: .35; }
+.b-frame { fill: #17263c; } .b-leaf { fill: #f0c04c; stroke: #0b1524; } .b-row rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; } .b-row text { fill: var(--ink); } .b-row.bad rect { stroke: var(--bad); fill: var(--bad-wash); }
+.b-trace { fill: none; stroke: var(--wire); stroke-width: 3; } .b-limit { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 5; } .b-tally { fill: var(--life); } .b-tally.good { fill: var(--good); } .b-tally.bad { fill: var(--bad); }

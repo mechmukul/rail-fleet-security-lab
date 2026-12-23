@@ -3,7 +3,7 @@ import { h, reducedMotion, s, setText } from '../dom';
 import { drawAsk } from '../panels/ask';
 import { Timeline } from '../timeline';
 import { MAKER, PRODUCTS } from './products';
-import { STOPS } from './stops';
+import { BEHIND, JOURNEY, STOPS } from './stops';
 import type { Draw, Level, Mode, Stop } from './types';
 
 const ICON: Record<Level, string> = { info: '·', good: '✓', warn: '!', bad: '✕' };
@@ -26,6 +26,9 @@ export class JourneyView {
   private readonly title = h('h2');
   private readonly text = h('p', { class: 'j-text', 'aria-live': 'polite' });
   private readonly note = h('p', { class: 'hint' });
+  private readonly sources = h('p', { class: 'hint j-sources' });
+  private readonly listTitle = h('h3');
+  private readonly listHint = h('p', { class: 'hint' });
   private readonly modes = h('div', { class: 'j-modes', role: 'group', 'aria-label': 'Ways this can go' });
   private readonly log = h('ol', { class: 'j-log' });
   private readonly socBox: HTMLElement;
@@ -38,11 +41,11 @@ export class JourneyView {
   private lines: HTMLElement[] = [];
 
   constructor(private readonly onOpen: (i: number) => void, private readonly onDone: () => void, private readonly onSeen: (i: number) => void) {
-    this.socBox = h('section', { class: 'j-soc' }, h('h3', {}, 'What the SOC sees'), h('p', { class: 'hint' }, 'Security operations centre'), this.log);
+    this.socBox = h('section', { class: 'j-soc' }, this.listTitle, this.listHint, this.log);
     this.side = h('aside', {}, this.socBox, this.ask, this.kit);
     this.el = h('main', { class: 'journey' },
       h('div', { class: 'j-left' }, h('div', { class: 'j-stage' }, this.svg),
-        h('section', { class: 'j-words' }, this.count, this.title, this.modes, this.text, this.note,
+        h('section', { class: 'j-words' }, this.count, this.title, this.modes, this.text, this.note, this.sources,
           h('div', { class: 'j-move' }, this.back, this.play, this.next, h('span', { class: 'hint' }, reducedMotion() ? '' : '↻ Repeats until you select Next')))),
       this.side);
   }
@@ -50,9 +53,12 @@ export class JourneyView {
   open(i: number): void {
     this.index = Math.min(STOPS.length - 1, Math.max(0, i));
     const st = STOPS[this.index]!;
-    setText(this.count, `Your journey, stop ${this.index + 1} of ${STOPS.length}`);
+    setText(this.count, this.index < JOURNEY.length ? `Your journey, stop ${this.index + 1} of ${JOURNEY.length}` : `Behind the train, part ${this.index - JOURNEY.length + 1} of ${BEHIND.length}`);
     setText(this.title, st.title);
     this.svg.setAttribute('aria-label', st.alt);
+    const [listTitle, listHint] = st.list ?? ['What the SOC sees', 'Security operations centre'];
+    setText(this.listTitle, listTitle);
+    setText(this.listHint, listHint);
     this.modes.replaceChildren(...(st.modes.length > 1 ? st.modes.map((m) => {
       const b = button(m.label, () => this.choose(m), m.bad ? 'what-if' : '');
       b.dataset.id = m.id;
@@ -77,6 +83,8 @@ export class JourneyView {
     setText(this.text, m.text);
     setText(this.note, m.note ?? '');
     this.note.hidden = !m.note;
+    this.sources.hidden = !m.sources;
+    if (m.sources) this.sources.replaceChildren('Sources: ', ...m.sources.flatMap((x, i) => [i ? ', ' : '', h('a', { href: x.href, target: '_blank', rel: 'noopener noreferrer' }, `${x.name} ↗`)]));
     this.root.replaceChildren();
     this.draw = st.build(this.root, m.id);
     this.socBox.hidden = !m.soc.length;

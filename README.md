@@ -10,7 +10,7 @@ It is made for mixed groups. Engineers, operations staff and managers can use th
 
 | Part | State |
 |---|---|
-| Interactive course: 11 journey stops, 2 comics, 9 lab steps | Working |
+| Interactive course: 11 journey stops, 5 lessons behind the train, 2 comics, 9 lab steps | Working |
 | Certificate lifetime model with sliders | Working, with tests |
 | Lab replay of three offline scenarios | Working on **hand-made sample events**, not yet on recordings |
 | Private certificate authority (step-ca) in Docker | Configuration written, not yet recorded |

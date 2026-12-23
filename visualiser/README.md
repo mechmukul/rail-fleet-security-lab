@@ -20,7 +20,8 @@ A 2026 review of 114 railway cyber security articles found only 7% were about aw
 - **Opening journey.** Eleven animated stops follow a passenger from buying a ticket at Birmingham New Street to the security operations centre (SOC). Most stops have a normal day and a "What if", with the SOC log beside the picture and a decision to make. All incidents are invented except the September 2024 station Wi-Fi one, whose SOC lines are illustrative.
 - **Start screen.** Two pages that swipe away to the course.
 - **Comics.** Two short stories, read panel by panel, with the words as text, notes on what the pictures simplify and a decision at the end of each.
-- **Course sidebar.** Twenty-two lessons in nine folders. A lesson is ticked when its scene has played through or you select Next (the last one, when you open it). Progress, light or dark mode and whether the sidebar is open are saved in the browser.
+- **Behind the train.** Five more lessons: why this matters now, old and new equipment, the products on the train, the wall between safety and security, and the August 2019 Thameslink and Great Northern lockout, which was not a cyber attack. Company facts and the lockout link to their public sources on screen. The equipment types, the wall example and the product risks are general illustrations, not descriptions of any real product.
+- **Course sidebar.** Twenty-seven lessons in ten folders. A lesson is ticked when its scene has played through or you select Next (the last one, when you open it). Progress, light or dark mode and whether the sidebar is open are saved in the browser.
 - **Select any object** for a card: what it is, an everyday comparison, what it is doing now and what happens if it fails. Playback waits while you read.
 - **Every animated scene repeats** until you select Next, resting on the final picture each time.
 - **Pause at any time.** Everything freezes, and you can still select parts of the picture.
@@ -46,7 +47,7 @@ Answers are lost on reload. Progress is kept in this browser only. Nothing is se
 | `src/model.ts` | Certificate lifetime rule behind the sliders |
 | `src/lessons/offline.ts` | Story text and time ranges |
 | `src/lessons/teach.ts` | Key moments, security ideas, role text and questions |
-| `src/journey/stops-*.ts` | The eleven stops: words, SOC log, decisions and pictures |
+| `src/journey/stops-*.ts` | The eleven stops and five lessons behind the train: words, log, decisions and pictures |
 | `src/journey/products.ts` | The only file that names a company or its products. Check it before publishing |
 | `src/journey/view.ts` | The journey screen and its controls |
 | `src/start/` | The start screen and its two drawn scenes |
