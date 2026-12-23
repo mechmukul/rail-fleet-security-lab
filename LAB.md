@@ -4,7 +4,15 @@ One private certificate authority (CA), one simulated train and one thief. You r
 
 **What it shows:** the same rule that lets an honest late train back in also helps someone holding a stolen copy of its key.
 
-## See it in two minutes
+[![Certificate lab](https://github.com/mechmukul/rail-fleet-security-lab/actions/workflows/certificate-lab.yml/badge.svg)](https://github.com/mechmukul/rail-fleet-security-lab/actions/workflows/certificate-lab.yml)
+
+## See it on GitHub, with nothing to install
+
+GitHub's own server can run the whole lab. Open [the latest runs](https://github.com/mechmukul/rail-fleet-security-lab/actions/workflows/certificate-lab.yml), choose one, then select **run** to read each check.
+
+To start a new run, the repository owner selects **Run workflow** on that page. Anyone else can fork the repository and do the same in their copy.
+
+## Run it on your computer in two minutes
 
 You need Docker, the [step](https://smallstep.com/docs/step-cli/installation/) tool and `jq`.
 

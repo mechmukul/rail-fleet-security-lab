@@ -1,5 +1,7 @@
 # Rail Fleet Security Lab
 
+[![Certificate lab](https://github.com/mechmukul/rail-fleet-security-lab/actions/workflows/certificate-lab.yml/badge.svg)](https://github.com/mechmukul/rail-fleet-security-lab/actions/workflows/certificate-lab.yml)
+
 **Live course: https://mechmukul.github.io/rail-fleet-security-lab/**
 
 How do trains that keep losing signal prove who they are? This interactive course follows a passenger from Birmingham New Street to the security operations centre, then looks closely at one problem: an honest train that is locked out because its certificate ended while it was offline.
