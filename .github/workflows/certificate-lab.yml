@@ -1,0 +1,30 @@
+name: Certificate lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docker-compose.yml, "scripts/**", .github/workflows/certificate-lab.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Take the step tool from the same image as the CA
+        run: |
+          image=$(docker compose config --images)
+          id=$(docker create "$image")
+          docker cp "$id:/usr/local/bin/step" "$RUNNER_TEMP/step"
+          docker rm "$id"
+          sudo install "$RUNNER_TEMP/step" /usr/local/bin/step
+      - name: Run the story and check every answer
+        run: scripts/run-lab.sh "$RUNNER_TEMP/timeline.jsonl"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: timeline
+          path: ${{ runner.temp }}/timeline.jsonl
