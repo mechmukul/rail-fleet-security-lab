@@ -22,6 +22,8 @@ A 2026 review of 114 railway cyber security articles found only 7% were about aw
 - **Comics.** Two short stories, read panel by panel, with the words as text, notes on what the pictures simplify and a decision at the end of each.
 - **Behind the train.** Five more lessons: why this matters now, old and new equipment, the products on the train, the wall between safety and security, and the August 2019 Thameslink and Great Northern lockout, which was not a cyber attack. Company facts and the lockout link to their public sources on screen. The equipment types, the wall example and the product risks are general illustrations, not descriptions of any real product.
 - **Course sidebar.** Twenty-seven lessons in ten folders. A lesson is ticked when its scene has played through or you select Next (the last one, when you open it). Progress, light or dark mode and whether the sidebar is open are saved in the browser.
+- **Steps.** Each journey stop is cut into short steps that say what happens and why it matters, with something to try beside the picture.
+- **Practice, Blueprints and Cheatsheets.** Exercises with a reason for every answer, three reference designs that grow in four stages, and ten short pages to keep. Press / to search all of it.
 - **Select any object** for a card: what it is, an everyday comparison, what it is doing now and what happens if it fails. Playback waits while you read.
 - **Every animated scene repeats** until you select Next, resting on the final picture each time.
 - **Pause at any time.** Everything freezes, and you can still select parts of the picture.
@@ -50,6 +52,10 @@ Answers are lost on reload. Progress is kept in this browser only. Nothing is se
 | `src/journey/stops-*.ts` | The eleven stops and five lessons behind the train: words, log, decisions and pictures |
 | `src/journey/products.ts` | The only file that names a company or its products. Check it before publishing |
 | `src/journey/view.ts` | The journey screen and its controls |
+| `src/journey/steps.ts`, `src/try/` | The steps of each stop, and the activity beside it |
+| `src/content/` | Words and pictures of the exercises, blueprints and cheatsheets |
+| `src/site/` | The pages, menu, search and drawing for those sections |
+| `src/shift/` | The SOC shift |
 | `src/start/` | The start screen and its two drawn scenes |
 | `src/comic/` | The comic reader, and the words, panels and notes for each page |
 | `src/nav/course.ts` | Folder and lesson names in the sidebar |

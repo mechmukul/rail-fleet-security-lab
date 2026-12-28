@@ -1,4 +1,5 @@
 import './style.css';
+import './site/site.css';
 import { clock, h, reducedMotion, setText } from './dom';
 import type { Recording } from './events';
 import { STEPS, TITLE, type Step } from './lessons/offline';
@@ -15,6 +16,13 @@ import { themeButton } from './nav/theme';
 import { JourneyView } from './journey/view';
 import { RECORDINGS } from './recordings';
 import { Scene } from './scene/scene';
+import { blueprints } from './site/blueprints';
+import { cheatsheets } from './site/cheatsheets';
+import { Menu, type Section } from './site/menu';
+import type { Page } from './site/parts';
+import { practice } from './site/practice';
+import { searchBox } from './site/search';
+import { Shift } from './shift/view';
 import { StartScreen } from './start/start';
 import { stateAt, timeLeft } from './state';
 import { Timeline } from './timeline';
@@ -30,7 +38,13 @@ const model = new LifetimePanel();
 const card = new InfoCard(closeCard);
 /** True when opening a card paused the playback, so closing it resumes. */
 let pausedByCard = false;
-const sidebar = new Sidebar();
+const sidebar = new Sidebar(), menu = new Menu(), search = searchBox();
+const shift = new Shift(() => exercises.finish('a-shift-in-the-soc'));
+const exercises = practice({ 'a-shift-in-the-soc': shift });
+const pages: Record<Exclude<Section, 'learn'>, Page> = { practice: exercises, blueprints: blueprints(), cheatsheets: cheatsheets() };
+let section: Section = 'learn';
+/** Where the viewer was in the lessons, for the Learn button. */
+let learnAt = '#/journey/1';
 const journey = new JourneyView((i) => show('journey', i), () => comics.open(0), (i) => sidebar.finish('journey', i));
 const comics = new ComicView({ open: (c, p) => show('comic', c, true, p), before: () => journey.open(STOPS.length - 1), after: () => go(0), finish: (c) => sidebar.finish('comic', c) });
 const start = new StartScreen(credit('start-credit'), {
@@ -99,16 +113,33 @@ const lab = h('main', {},
     h('div', { class: 'left' }, stage),
     h('aside', {}, h('section', { class: 'guide', 'aria-live': 'polite' }, h('div', { class: 'meta' }, count, tagEl), title, body, h('div', { class: 'move' }, back, next), repeats), learn.el));
 const course = h('div', { class: 'course' },
-  h('header', {}, sidebar.menu, h('h1', {}, h('a', { href: '#/start/1', title: 'Back to the start screen' }, 'Rail Fleet Security Lab')), subtitle, evidence, themeButton()),
-  h('div', { class: 'shell' }, sidebar.el, sidebar.shade, journey.el, comics.el, lab),
+  h('header', {}, sidebar.menu, h('h1', {}, h('a', { href: '#/start/1', title: 'Back to the start screen' }, 'Rail Fleet Security Lab')), menu.el, subtitle, evidence, h('div', { class: 'tools' }, search.button, themeButton())),
+  h('div', { class: 'shell' }, sidebar.el, sidebar.shade, journey.el, comics.el, lab, ...Object.values(pages).map((p) => p.el)),
   credit('page-credit'));
 document.querySelector('#app')!.append(course, start.el);
 
 
 function step(): Step { return STEPS[index]!; }
 
+/** Show one of the four sections. The lessons choose their own page in show(). */
+function enter(to: Section): void {
+  if (section !== to) scrollTo(0, 0);
+  section = to;
+  menu.show(to);
+  sidebar.use(to === 'learn');
+  subtitle.hidden = to !== 'learn';
+  for (const [id, p] of Object.entries(pages)) p.el.hidden = id !== to;
+  if (to === 'learn') return;
+  start.close();
+  course.inert = false;
+  dropCard();
+  tl.playing = false;
+  journey.el.hidden = comics.el.hidden = lab.hidden = evidence.hidden = true;
+}
+
 /** Switch between the journey, the comics and the lab. */
 function show(which: Where, i: number, updateHash = true, page = 0): void {
+  enter('learn');
   start.close();
   course.inert = false;
   journey.el.hidden = which !== 'journey';
@@ -122,7 +153,8 @@ function show(which: Where, i: number, updateHash = true, page = 0): void {
   }
   setText(subtitle, which === 'journey' ? (i < JOURNEY.length ? 'A journey from Birmingham New Street' : 'Behind the train') : which === 'comic' ? 'Two short stories' : TITLE);
   sidebar.show(which, i);
-  if (updateHash) history.replaceState(null, '', `#/${which}/${i + 1}${page ? `/${page + 1}` : ''}`);
+  learnAt = `#/${which}/${i + 1}${page ? `/${page + 1}` : ''}`;
+  if (updateHash) history.replaceState(null, '', learnAt);
 }
 
 /** Open the card for an object, and hold playback while it is being read. */
@@ -190,17 +222,14 @@ function go(i: number, updateHash = true): void {
   if (!reducedMotion()) for (const el of [title, body]) el.animate([{ opacity: 0, transform: 'translateX(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
 
   back.disabled = index === 0;
-  next.disabled = index === STEPS.length - 1;
-  setText(next, STEPS[index + 1] ? `Next: ${STEPS[index + 1]!.short}` : 'End of scene');
-  // The last step has no Next, so opening it is enough.
-  if (index === STEPS.length - 1) sidebar.finish('offline', index);
+  setText(next, STEPS[index + 1] ? `Next: ${STEPS[index + 1]!.short}` : 'Go to Practice');
   render();
 }
 
 /** Moving on counts as finishing the step. */
 function advance(): void {
   sidebar.finish('offline', index);
-  if (index < STEPS.length - 1) go(index + 1);
+  if (index < STEPS.length - 1) go(index + 1); else location.hash = '#/practice';
 }
 
 function replay(): void { dropCard(); scene.clear(); note.hidden = true; frozen = false; tl.replay(); }
@@ -259,6 +288,7 @@ function loop(ms: number): void {
   last = ms;
   requestAnimationFrame(loop);
   if (start.isOpen) return;
+  if (section !== 'learn') { pages[section].frame?.(dt); return; }
   if (!journey.el.hidden) return journey.frame(dt);
   if (!comics.el.hidden) return comics.frame(dt);
   const wasPlaying = tl.playing;
@@ -274,18 +304,22 @@ function loop(ms: number): void {
 }
 
 addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !start.isOpen) { e.preventDefault(); search.open(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (start.isOpen) { start.key(e); return; }
   if (e.key === 'Escape' && card.isOpen) return closeCard();
   if (e.key === 'Escape' && sidebar.isDrawerOpen) return sidebar.closeDrawer();
   const on = e.target instanceof Element ? e.target : document.body;
   const slider = on.matches('input');
+  if (on.matches('input:not([type=checkbox], .transport input), [role=tab], [role=region]')) return;
+  if (e.key === '/') { e.preventDefault(); search.open(); return; }
+  if (section !== 'learn') { if (e.key !== ' ' || !on.matches('button, a, input')) pages[section].key?.(e); return; }
   const story = !journey.el.hidden ? journey : !comics.el.hidden ? comics : undefined;
   if (story) {
     if (e.key === 'ArrowRight') story.step(1);
     else if (e.key === 'ArrowLeft') story.step(-1);
     else if (e.key.toLowerCase() === 'r') story.replay();
-    else if (e.key === ' ' && !on.matches('button, summary')) { e.preventDefault(); story.toggle(); }
+    else if (e.key === ' ' && !on.matches('button, summary, a, input')) { e.preventDefault(); story.toggle(); }
     return;
   }
   if (e.key === 'ArrowRight' && !slider) advance();
@@ -296,11 +330,15 @@ addEventListener('keydown', (e) => {
 scrub.addEventListener('input', render);
 
 function route(): void {
-  const m = /^#\/(start|journey|comic|offline)\/(\d+)(?:\/(\d+))?$/.exec(location.hash);
-  const i = m ? Number(m[2]) - 1 : 0;
-  if (m?.[1] === 'offline') go(i, false);
-  else if (m?.[1] === 'comic') comics.open(i, Number(m[3] ?? 1) - 1);
-  else if (m?.[1] === 'journey') journey.open(i);
+  const [name = '', ...path] = location.hash.replace(/^#\//, '').split('/'), i = (Number(path[0]) || 1) - 1;
+  if (name in pages) {
+    const to = name as Exclude<Section, 'learn'>;
+    enter(to);
+    document.title = `${pages[to].open(path)} · Rail Fleet Security Lab`;
+  } else if (name === 'learn') location.replace(learnAt);
+  else if (name === 'offline') go(i, false);
+  else if (name === 'comic') comics.open(i, (Number(path[1]) || 1) - 1);
+  else if (name === 'journey') journey.open(i, { mode: path[1], step: Number(path[2]) || 1 });
   else { if (journey.el.hidden && comics.el.hidden && lab.hidden) journey.open(0); start.open(i === 1 ? 1 : 0); }
 }
 addEventListener('hashchange', route);

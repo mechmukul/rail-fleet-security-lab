@@ -24,6 +24,8 @@ export class Sidebar {
   /** The wide layout remembers whether it was hidden. The narrow drawer always starts closed. */
   private wideOpen = load('sidebar') !== 'closed';
   private drawerOpen = false;
+  /** Practice, Blueprints and Cheatsheets do not show the lesson list. */
+  private used = true;
   private readonly links = new Map<string, HTMLAnchorElement>();
   private readonly folders = COURSE.map((f, i) => {
     const count = h('span', { class: 'n' });
@@ -65,6 +67,8 @@ export class Sidebar {
 
   get isDrawerOpen(): boolean { return this.drawerOpen; }
 
+  use(on: boolean): void { this.used = on; this.menu.hidden = !on; this.drawerOpen = false; this.layout(); }
+
   closeDrawer(): void {
     if (!this.drawerOpen) return;
     this.drawerOpen = false;
@@ -102,7 +106,7 @@ export class Sidebar {
   }
 
   private layout(): void {
-    const open = NARROW.matches ? this.drawerOpen : this.wideOpen;
+    const open = this.used && (NARROW.matches ? this.drawerOpen : this.wideOpen);
     this.el.hidden = !open;
     this.shade.hidden = !(NARROW.matches && open);
     this.menu.setAttribute('aria-expanded', String(open));

@@ -2,7 +2,7 @@
 import { s } from '../dom';
 import { box, iso, poly, side, trainAt } from '../scene/iso';
 
-const centred = (g: SVGGElement, x: number, y: number, z: number, cls = ''): SVGGElement => {
+export const centred = (g: SVGGElement, x: number, y: number, z: number, cls = ''): SVGGElement => {
   const [cx, cy] = iso(x, y, z);
   g.setAttribute('transform', `translate(${-cx} ${-cy})`);
   return s('g', { class: cls }, g);

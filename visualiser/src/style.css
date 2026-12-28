@@ -292,3 +292,35 @@ button.primary { box-shadow: var(--pop); }
 .b-zone { fill: var(--raise); stroke: var(--wire); stroke-width: 2; } .b-zone.safe { stroke: var(--good); } .b-wall { fill: var(--slab); } .b-cross { fill: none; stroke: var(--amber); stroke-width: 34; opacity: .35; }
 .b-frame { fill: #17263c; } .b-leaf { fill: #f0c04c; stroke: #0b1524; } .b-row rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; } .b-row text { fill: var(--ink); } .b-row.bad rect { stroke: var(--bad); fill: var(--bad-wash); }
 .b-trace { fill: none; stroke: var(--wire); stroke-width: 3; } .b-limit { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 5; } .b-tally { fill: var(--life); } .b-tally.good { fill: var(--good); } .b-tally.bad { fill: var(--bad); }
+
+/* Steps, tabs and activities */
+.j-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; } .j-head h2 { margin: 0 0 6px; } .j-head .count { color: var(--soft); font-size: 14px; }
+.rail-steps { list-style: none; padding: 0; display: flex; gap: 6px; margin: 2px 0 8px; } .rail-steps li { flex: 1; min-width: 0; }
+.rail-steps button { width: 100%; height: 100%; text-align: left; font-size: 14px; line-height: 1.25; padding: 6px 10px; border-width: 0 0 0; border-top: 4px solid var(--line); border-radius: 0 0 6px 6px; background: var(--card); color: var(--soft); }
+.rail-steps button.done { border-top-color: var(--good); } .rail-steps button[aria-current] { border-top-color: var(--wire); background: var(--raise); color: var(--ink); font-weight: 600; }
+.explain { min-height: 7.6em; max-width: 92ch; } .explain .what { font-size: 17px; } .whybox { margin-top: 6px; padding-left: 10px; border-left: 4px solid var(--warn); }
+.j-move .key { margin-left: 4px; }
+.tabbed { background: var(--card); border: 1px solid var(--line); border-radius: 8px; gap: 0; overflow: hidden !important; } .tab-pane { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px 18px; }
+.tab-pane h3 { margin: 14px 0 4px; font-size: 16px; line-height: 1.35; } .tab-pane h3:first-child { margin-top: 0; } .tab-pane .j-ask, .tab-pane .j-proof { border: 0; padding: 0; background: none; } .tab-pane .j-ask { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); border-radius: 0; }
+.chips, .pick, .acts { display: flex; flex-wrap: wrap; gap: 6px; } .chips { margin-top: 6px; } .chips button, .pick button { padding: 4px 11px; font-size: 14.5px; }
+.chips [aria-pressed=true], .pick [aria-pressed=true] { background: var(--pick); border-color: var(--pick); color: #06182a; font-weight: 600; }
+.info { margin-top: 8px; padding: 10px 12px; background: var(--raise); border-left: 4px solid var(--wire); border-radius: 0 6px 6px 0; } .info h4 { font-size: 15px; } .info .like { margin-top: 6px; color: var(--soft); }
+.how { margin-bottom: 4px; color: var(--soft); } .activity > div { display: flex; flex-direction: column; gap: 10px; }
+.field-name { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: 14.5px; color: var(--soft); } .field-name output { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.field input[type=text] { width: 100%; font: 15px var(--mono); padding: 7px 10px; color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 6px; }
+.tick-line { display: flex; gap: 9px; align-items: center; padding: 3px 0; cursor: pointer; } .tick-line input { width: 18px; height: 18px; flex: none; accent-color: var(--good); }
+.verdict-box { padding: 10px 12px; border-left: 5px solid var(--tone); background: var(--raise); border-radius: 0 6px 6px 0; } .verdict-box strong, .verdict-box span { display: block; } .verdict-box strong { color: var(--tone); }
+.results { list-style: none; padding: 0; font-size: 14.5px; } .results li { display: flex; gap: 10px; padding: 6px 0 6px 10px; border-left: 3px solid var(--tone, var(--line)); margin-top: 4px; } .results b { flex: 0 0 66px; color: var(--tone, var(--ink)); } .missions b { flex-basis: 16px; }
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; } .dots i { aspect-ratio: 1; border-radius: 3px; background: var(--life); } .dots .bad { background: var(--bad); } .dots .good { background: var(--good); } .dots .away { background: none; border: 1.5px dashed var(--soft); }
+.trainset, .deck { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px 10px; min-width: 0; } .trainset { display: flex; gap: 18px; flex-wrap: wrap; } legend { padding: 0 6px; font-weight: 600; font-size: 14.5px; }
+.meter span { display: flex; justify-content: space-between; font-size: 14.5px; } .meter div { height: 16px; background: var(--raise); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; } .meter i { display: block; height: 100%; } .risk { background: var(--bad); } .stop { background: var(--warn); }
+.quiz .field-name { color: var(--ink); font-size: 15.5px; } .quiz .reply { margin: 6px 0 2px; font-size: 14.5px; }
+@media (max-width: 960px) { .tabbed { overflow: visible !important; } .tab-pane { overflow: visible; } .explain { min-height: 0; } }
+@media (max-width: 760px) { .rail-steps { flex-direction: column; } }
+.coaches { display: flex; gap: 3px; } .coaches i { flex: 1; padding: 7px 0; text-align: center; font-style: normal; font-size: 13px; border-radius: 4px; background: var(--life); } .coaches .good { background: var(--good); color: var(--on-tone); } .coaches .bad { background: var(--bad); color: var(--on-tone); }
+.big-line { font-size: 17px; } .tab-pane .j-soc, .tab-pane .j-kit { border: 0; padding: 0; background: none; margin-top: 14px; } .activity .dots { grid-template-columns: repeat(10, 1fr); }
+.away { fill: var(--figure); opacity: .16; } .cut-line { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 3 9; fill: none; }
+.slip rect { fill: #f4efe0; stroke: #b9a56a; stroke-width: 1.5; } .slip .band { fill: #1f659e; stroke: none; }
+.o-mast path { fill: none; stroke: var(--steel); stroke-width: 3; stroke-linecap: round; } .o-mast .o-waves { stroke: var(--wire); } .bad .o-mast .o-waves { stroke: var(--bad); } .o-pane { fill: #17263c; } .bad .o-doors .b-frame { stroke: var(--bad); stroke-width: 4; } .good .o-doors .b-frame { stroke: var(--good); stroke-width: 4; }
+.evidence:not([hidden]) + .tools { margin-left: 0; }
+.shift-list b { flex-basis: 16px; } .shift-list em { font-weight: 600; }

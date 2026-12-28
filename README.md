@@ -13,6 +13,9 @@ It is made for mixed groups. Engineers, operations staff and managers can use th
 | Part | State |
 |---|---|
 | Interactive course: 11 journey stops, 5 lessons behind the train, 2 comics, 9 lab steps | Working |
+| Practice: 18 exercises, including a shift in the SOC | Working, with tests |
+| Blueprints: certificates for a fleet, the network on board, a rail SOC | Reference designs in four stages each. Not built or run |
+| Cheatsheets: 10 pages, with links to the lessons and sources | Working |
 | Certificate lifetime model with sliders | Working, with tests |
 | Lab replay of three offline scenarios | Working on **hand-made sample events**, not yet on recordings |
 | Certificate lab: a private authority (step-ca) in Docker and one simulated train | Working. [Follow the guide](LAB.md) or see [the recorded results](recordings/) |

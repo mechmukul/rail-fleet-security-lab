@@ -10,7 +10,7 @@ const rect = (x: number, y: number, width: number, height: number, cls: string, 
 const pop = (el: SVGElement, x: number, y: number, t: number, at: number, size = 1): void => put(el, x, y, mix(0.4, size, span(t, at, at + 0.35)), span(t, at, at + 0.25));
 const SITE = 'https://petardsrailsolutions.com';
 
-const DATES: [when: string, a: string, b: string][] = [['Oct 2025', 'an order with', 'cyber rules'], ['Sep 2026', 'a public', 'pledge'], ['Oct 2026', 'a project with', 'a university'], ['Nov 2026', 'plans for', 'ageing parts']];
+export const DATES: [when: string, a: string, b: string][] = [['Oct 2025', 'an order with', 'cyber rules'], ['Sep 2026', 'a public', 'pledge'], ['Oct 2026', 'a project with', 'a university'], ['Nov 2026', 'plans for', 'ageing parts']];
 export const whyNow: Stop = {
   id: 'why', short: 'Why now', title: 'Why this matters now', seconds: 9, list: ['Petards in the news', 'From public announcements'],
   alt: 'A line with four dates, from an equipment order in October 2025 to a plan for ageing parts in November 2026.',
@@ -107,7 +107,7 @@ export const ages: Stop = {
   },
 };
 
-const KIT: Record<ProductId, { x: number; y: number; label: string; wrong: string; helps: string }> = {
+export const KIT: Record<ProductId, { x: number; y: number; label: string; wrong: string; helps: string }> = {
   dco: { x: 95, y: 128, label: 'DCO', wrong: 'The picture freezes, or comes from another train', helps: 'Prove which camera sent it, and show the driver when it is not live' },
   asdo: { x: 235, y: 128, label: 'ASDO', wrong: 'A false platform list is sent', helps: 'Check who signed the list before using it, and keep the last good one' },
   pteye: { x: 375, y: 236, label: 'PTeye', wrong: 'The camera is altered and misses an incident', helps: 'Its own identity, and software that is checked when it starts' },
